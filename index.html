@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dados dos Materiais · Studio Solise</title>
+  <style>
+    @font-face {
+      font-family: 'Minion Pro';
+      src: url('assets/fonts/Minion Pro Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+    }
+    @font-face {
+      font-family: 'Minion Pro';
+      src: url('assets/fonts/Minion Pro Italic.ttf') format('truetype');
+      font-weight: 400;
+      font-style: italic;
+    }
+    @font-face {
+      font-family: 'Paralucent';
+      src: url('assets/fonts/Paralucent-Light.otf') format('opentype');
+      font-weight: 300;
+    }
+    @font-face {
+      font-family: 'Paralucent';
+      src: url('assets/fonts/Paralucent-ExtraLight.otf') format('opentype');
+      font-weight: 200;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-synthesis: none;
+      background: #ffffff;
+      color: #282828;
+      font-family: 'Paralucent', sans-serif;
+      font-weight: 200;
+      min-height: 100vh;
+    }
+
+    h1, h2, h3, h4, h5, h6 { font-weight: 400; }
+
+    /* ── LAYOUT ── */
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+
+    /* ── HEADER ── */
+    .site-header {
+      padding: 2.5rem 0 0;
+    }
+
+    .site-header img {
+      width: 130px;
+    }
+
+    /* ── PROGRESS ── */
+    .progress-wrap {
+      padding: 2.5rem 0 0;
+    }
+
+    .progress-steps {
+      display: flex;
+      align-items: center;
+      gap: 0;
+    }
+
+    .ps {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Paralucent', sans-serif;
+      font-weight: 200;
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #c1beb0;
+      transition: color 0.3s;
+      white-space: nowrap;
+    }
+
+    .ps.active { color: #282828; }
+    .ps.done   { color: #898989; }
+
+    .ps-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #c1beb0;
+      transition: background 0.3s;
+      flex-shrink: 0;
+    }
+
+    .ps.active .ps-dot { background: #0c0c0c; }
+    .ps.done   .ps-dot { background: #898989; }
+
+    .ps-line {
+      flex: 1;
+      min-width: 1rem;
+      max-width: 2.5rem;
+      height: 1px;
+      background: #e3e5e1;
+    }
+
+    @media (max-width: 540px) {
+      .ps span:last-child { display: none; }
+    }
+
+    /* ── STEPS ── */
+    .step { display: none; }
+    .step.active { display: block; }
+
+    .step-num {
+      display: block;
+      font-family: 'Paralucent', sans-serif;
+      font-weight: 200;
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #898989;
+      margin-top: 3.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .step-title {
+      font-family: 'Minion Pro', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      color: #282828;
+      line-height: 1.15;
+      margin-bottom: 0.6rem;
+    }
+
+    .step-sub {
+      font-family: 'Paralucent', sans-serif;
+      font-weight: 200;
+      font-size: 0.83rem;
+      color: #898989;
+      line-height: 1.65;
+      margin-bottom: 3rem;
+    }
+
+    /* ── DIVIDER BAR ── */
+    .bar {
+      width: 2px;
+      height: 2rem;
+      background: #0c0c0c;
+      margin: 2.5rem 0;
+    }
+
+    /* ── SECTION LABEL ── */
+    .sec-label {
+      display: block;
+      font-family: 'Paralucent', sans-serif;
+      font-weight: 200;
+      font-size: 0.62rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #898989;
+      margin-bottom: 1.75rem;
+    }
+
+    /* ── FIELD GROUP ── */
+    .fg { margin-bottom: 2.25rem; }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+
+    .row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    .row-conselho {
+      display: grid;
+      grid-template-columns: 1fr 2fr 1fr;
+      gap: 0.75rem;
+    }
+
+    .row-addr-2 {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 1.5rem;
+    }
+
+    @media (max-width: 540px) {
+      .row-2, .row-3, .row-conselho, .row-addr-2 { grid-template-columns: 1fr; }
+    }
+
+    /* ── LABELS ── */
+    label.lbl {
+      display: block;
+      font-family: 'Paralucent', sans-serif;
+      font-weight: 200;
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #898989;
+      margin-bottom: 0.6rem;
+    }
+
+    /* ── INPUTS ── */
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="url"],
+    input[type="number"],
+    textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid #e3e5e1;
+      padding: 0.55rem 0;
+      font-family: 'Paralucent', sans-serif;
+      font-weight: 200;
+      font-size: 0.88rem;
+      color: #282828;
+      outline: none;
+      transition: border-color 0.2s;
+      -webkit-appearance: none;
+      border-radius: 0;
+    }
+
+    input:focus, textarea:focus { border-bottom-color: #0c0c0c; }
+
+    input::placeholder, textarea::placeholder {
+      color: #c1beb0;
+      font-weight: 200;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 110px;
+      line-height: 1.65;
+    }
+
+    .tip {
+      font-size: 0.72rem;
+      color: #898989;
+      margin-top: 0.5rem;
+      font-weight: 200;
+      line-height: 1.5;
+    }
+
+    /* ── RADIO & CHECKBOX ── */
+    .radio-group, .check-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .radio-group.row { flex-direction: row; flex-wrap: wrap; gap: 1.25rem; }
+
+    .r-opt, .c-opt {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 200;
+      color: #282828;
+      line-height: 1.3;
+    }
+
+    .r-opt input[type="radio"],
+    .c-opt input[type="checkbox"] {
+      width: 14px;
+      height: 14px;
+      border: 1px solid #c1beb0;
+      appearance: none;
+      -webkit-appearance: none;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: all 0.18s;
+      position: relative;
+      border-radius: 0;
+    }
+
+    .r-opt input[type="radio"] { border-radius: 50%; }
+
+    .r-opt input[type="radio"]:checked,
+    .c-opt input[type="checkbox"]:checked {
+      background: #0c0c0c;
+      border-color: #0c0c0c;
+    }
+
+    .r-opt input[type="radio"]:checked::after {
+      content: '';
+      position: absolute;
+      width: 4px; height: 4px;
+      background: #fff;
+      border-radius: 50%;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    .c-opt input[type="checkbox"]:checked::after {
+      content: '✓';
+      position: absolute;
+      font-size: 8px;
+      color: #fff;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    /* ── CHECKBOX GRID ── */
+    .check-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 0.7rem;
+    }
+
+    /* ── MATERIAL CARDS ── */
+    .mat-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 1px;
+      background: #e3e5e1;
+      border: 1px solid #e3e5e1;
+    }
+
+    .mat-card {
+      background: #fff;
+      padding: 1.1rem 1.4rem;
+      cursor: pointer;
+      transition: background 0.12s;
+    }
+
+    .mat-card:hover { background: #f8f9f4; }
+    .mat-card.sel   { background: #f8f9f4; }
+
+    .mat-card input[type="checkbox"] { display: none; }
+
+    .mat-card-name {
+      font-size: 0.82rem;
+      font-weight: 200;
+      color: #282828;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .mat-card-name::before {
+      content: '';
+      width: 12px; height: 12px;
+      border: 1px solid #c1beb0;
+      flex-shrink: 0;
+      transition: all 0.18s;
+    }
+
+    .mat-card.sel .mat-card-name::before {
+      background: #0c0c0c;
+      border-color: #0c0c0c;
+    }
+
+    /* ── MATERIAL SECTION ── */
+    .mat-section {
+      display: none;
+      padding-top: 3rem;
+      margin-top: 3rem;
+      border-top: 1px solid #e3e5e1;
+    }
+
+    .mat-section-hd {
+      display: flex;
+      align-items: baseline;
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .mat-num {
+      font-family: 'Paralucent', sans-serif;
+      font-weight: 200;
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      color: #c1beb0;
+    }
+
+    .mat-name {
+      font-family: 'Minion Pro', Georgia, serif;
+      font-style: italic;
+      font-size: 1.45rem;
+      color: #282828;
+      font-weight: 400;
+    }
+
+    /* ── CONDITIONAL FIELD ── */
+    .cond-field {
+      display: none;
+      margin-top: 1.25rem;
+      padding-left: 1.25rem;
+      border-left: 2px solid #e3e5e1;
+    }
+
+    /* ── FILE UPLOAD ── */
+    .file-zone {
+      border: 1px dashed #c1beb0;
+      padding: 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.2s;
+    }
+
+    .file-zone:hover { border-color: #898989; }
+
+    .file-zone input[type="file"] { display: none; }
+
+    .file-zone-lbl {
+      cursor: pointer;
+      font-size: 0.78rem;
+      color: #898989;
+      font-weight: 200;
+      line-height: 1.6;
+    }
+
+    .file-zone-lbl strong {
+      display: block;
+      font-size: 0.62rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #282828;
+      font-weight: 200;
+      margin-bottom: 0.4rem;
+    }
+
+    .file-names {
+      margin-top: 0.6rem;
+      font-size: 0.72rem;
+      color: #898989;
+    }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display: inline-block;
+      padding: 0.85rem 2.5rem;
+      font-family: 'Paralucent', sans-serif;
+      font-weight: 200;
+      font-size: 0.68rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      cursor: pointer;
+      border: none;
+      transition: all 0.18s;
+    }
+
+    .btn-primary { background: #0c0c0c; color: #fff; }
+    .btn-primary:hover { background: #282828; }
+    .btn-primary:disabled { background: #c1beb0; cursor: not-allowed; }
+
+    .btn-ghost {
+      background: transparent;
+      color: #898989;
+      border: 1px solid #e3e5e1;
+    }
+
+    .btn-ghost:hover { color: #282828; border-color: #898989; }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      margin-top: 3rem;
+      padding-bottom: 5rem;
+    }
+
+    /* ── SUCCESS ── */
+    #success-state { display: none; }
+
+    .success-wrap {
+      text-align: center;
+      padding: 5rem 0 8rem;
+    }
+
+    .success-bar {
+      width: 2px;
+      height: 3rem;
+      background: #0c0c0c;
+      margin: 0 auto 2.5rem;
+    }
+
+    /* ── ERROR ── */
+    .err-msg {
+      display: none;
+      font-size: 0.75rem;
+      color: #8b3a3a;
+      margin-top: 1rem;
+      font-weight: 200;
+    }
+
+    .err-msg.show { display: block; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <header class="site-header">
+    <img src="assets/logo-completo-preto.svg" alt="Studio Solise">
+  </header>
+
+  <!-- PROGRESS -->
+  <nav class="progress-wrap" id="progress-nav">
+    <div class="progress-steps">
+      <div class="ps active" id="ps-1"><span class="ps-dot"></span><span>Identificação</span></div>
+      <div class="ps-line"></div>
+      <div class="ps" id="ps-2"><span class="ps-dot"></span><span>Seus dados</span></div>
+      <div class="ps-line"></div>
+      <div class="ps" id="ps-3"><span class="ps-dot"></span><span>Materiais</span></div>
+      <div class="ps-line"></div>
+      <div class="ps" id="ps-4"><span class="ps-dot"></span><span>Configuração</span></div>
+      <div class="ps-line"></div>
+      <div class="ps" id="ps-5"><span class="ps-dot"></span><span>Envio</span></div>
+    </div>
+  </nav>
+
+  <form id="main-form" action="https://api.web3forms.com/submit" method="POST" enctype="multipart/form-data">
+
+    <input type="hidden" name="access_key" value="d6136093-7862-4e68-a2cf-11d79ff74f71">
+    <input type="hidden" name="subject"    id="form-subject" value="Dados de Materiais · Studio Solise">
+    <input type="hidden" name="from_name"  value="Formulário de Materiais · Studio Solise">
+    <input type="hidden" name="redirect"   value="false">
+    <input type="checkbox" name="botcheck" style="display:none">
+
+    <!-- ════════════════════════════════════════
+         STEP 1 · Identificação
+    ════════════════════════════════════════ -->
+    <section class="step active" id="step-1">
+      <span class="step-num">01 · 05</span>
+      <h1 class="step-title">Identificação</h1>
+      <p class="step-sub">Vamos começar. Quem está preenchendo este formulário?</p>
+
+      <div class="fg">
+        <label class="lbl" for="nome-cliente">Nome completo</label>
+        <input type="text" id="nome-cliente" name="Nome do Cliente" required placeholder="Seu nome">
+      </div>
+
+      <div class="row-2">
+        <div class="fg">
+          <label class="lbl" for="email-cliente">Email</label>
+          <input type="email" id="email-cliente" name="Email do Cliente" required placeholder="seu@email.com">
+        </div>
+        <div class="fg">
+          <label class="lbl" for="zap-cliente">WhatsApp</label>
+          <input type="tel" id="zap-cliente" name="WhatsApp do Cliente" placeholder="(00) 00000-0000">
+        </div>
+      </div>
+
+      <div class="btn-group">
+        <button type="button" class="btn btn-primary" onclick="goNext(1)">Continuar</button>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════
+         STEP 2 · Dados da marca
+    ════════════════════════════════════════ -->
+    <section class="step" id="step-2">
+      <span class="step-num">02 · 05</span>
+      <h2 class="step-title">Seus dados</h2>
+      <p class="step-sub">Preencha uma vez. No próximo passo você vai marcar quais aparecem em cada material.</p>
+
+      <div class="bar"></div>
+
+      <!-- Profissional -->
+      <div class="row-2">
+        <div class="fg">
+          <label class="lbl" for="nome-prof">Nome do profissional</label>
+          <input type="text" id="nome-prof" name="Nome do Profissional" placeholder="Nome completo">
+        </div>
+        <div class="fg">
+          <label class="lbl" for="cargo">Cargo · especialidade</label>
+          <input type="text" id="cargo" name="Cargo · Especialidade" placeholder="Ex: Nutricionista, Dermatologista">
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="fg">
+          <label class="lbl" for="cnpj">CNPJ</label>
+          <input type="text" id="cnpj" name="CNPJ" placeholder="00.000.000/0000-00">
+        </div>
+        <div class="fg">
+          <label class="lbl">Conselho profissional</label>
+          <div class="row-conselho">
+            <input type="text" name="Conselho · Tipo" placeholder="CRM">
+            <input type="text" name="Conselho · Número" placeholder="000000">
+            <input type="text" name="Conselho · UF" placeholder="SP">
+          </div>
+        </div>
+      </div>
+
+      <div class="bar"></div>
+      <span class="sec-label">Endereço</span>
+
+      <div class="row-addr-2 fg">
+        <div>
+          <label class="lbl">Rua · Avenida</label>
+          <input type="text" name="Endereço · Rua">
+        </div>
+        <div>
+          <label class="lbl">Número</label>
+          <input type="text" name="Endereço · Número">
+        </div>
+      </div>
+
+      <div class="row-addr-2 fg">
+        <div>
+          <label class="lbl">Complemento</label>
+          <input type="text" name="Endereço · Complemento" placeholder="Sala, andar, conjunto...">
+        </div>
+        <div>
+          <label class="lbl">Bairro</label>
+          <input type="text" name="Endereço · Bairro">
+        </div>
+      </div>
+
+      <div class="row-3 fg">
+        <div>
+          <label class="lbl">Cidade</label>
+          <input type="text" name="Endereço · Cidade">
+        </div>
+        <div>
+          <label class="lbl">Estado</label>
+          <input type="text" name="Endereço · Estado" placeholder="SP">
+        </div>
+        <div>
+          <label class="lbl">CEP</label>
+          <input type="text" name="Endereço · CEP" placeholder="00000-000">
+        </div>
+      </div>
+
+      <div class="bar"></div>
+      <span class="sec-label">Contato</span>
+
+      <div class="row-2">
+        <div class="fg">
+          <label class="lbl">Telefone principal</label>
+          <input type="tel" name="Telefone Principal" placeholder="(00) 0000-0000">
+        </div>
+        <div class="fg">
+          <label class="lbl">Telefone secundário</label>
+          <input type="tel" name="Telefone Secundário" placeholder="(00) 0000-0000">
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="fg">
+          <label class="lbl">Email profissional</label>
+          <input type="email" name="Email Profissional" placeholder="contato@clinica.com">
+        </div>
+        <div class="fg">
+          <label class="lbl">Website</label>
+          <input type="url" name="Website" placeholder="https://...">
+        </div>
+      </div>
+
+      <div class="bar"></div>
+      <span class="sec-label">Redes sociais</span>
+
+      <div class="row-2">
+        <div class="fg">
+          <label class="lbl">Instagram</label>
+          <input type="text" name="Instagram" placeholder="@seuarroba">
+        </div>
+        <div class="fg">
+          <label class="lbl">Outras redes</label>
+          <input type="text" name="Outras Redes Sociais" placeholder="TikTok, LinkedIn, YouTube...">
+        </div>
+      </div>
+
+      <div class="fg">
+        <label class="lbl">Slogan · Tagline</label>
+        <input type="text" name="Slogan · Tagline">
+        <p class="tip">A frase que representa sua marca. Deixe em branco se não houver.</p>
+      </div>
+
+      <div class="btn-group">
+        <button type="button" class="btn btn-ghost" onclick="goBack(2)">Voltar</button>
+        <button type="button" class="btn btn-primary" onclick="goNext(2)">Continuar</button>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════
+         STEP 3 · Seleção de materiais
+    ════════════════════════════════════════ -->
+    <section class="step" id="step-3">
+      <span class="step-num">03 · 05</span>
+      <h2 class="step-title">Materiais</h2>
+      <p class="step-sub">Selecione todos os materiais que fazem parte do seu projeto.</p>
+
+      <div class="mat-cards" id="mat-cards-grid">
+        <!-- gerado via JS -->
+      </div>
+
+      <div class="btn-group">
+        <button type="button" class="btn btn-ghost" onclick="goBack(3)">Voltar</button>
+        <button type="button" class="btn btn-primary" onclick="goNext(3)">Continuar</button>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════
+         STEP 4 · Configuração por material
+    ════════════════════════════════════════ -->
+    <section class="step" id="step-4">
+      <span class="step-num">04 · 05</span>
+      <h2 class="step-title">Configuração</h2>
+      <p class="step-sub">Para cada material, indique a composição da marca, as cores e quais dados devem aparecer.</p>
+
+      <div id="mat-sections">
+        <!-- gerado via JS -->
+      </div>
+
+      <div class="btn-group">
+        <button type="button" class="btn btn-ghost" onclick="goBack(4)">Voltar</button>
+        <button type="button" class="btn btn-primary" onclick="goNext(4)">Revisar e enviar</button>
+      </div>
+    </section>
+
+    <!-- ════════════════════════════════════════
+         STEP 5 · Revisão e envio
+    ════════════════════════════════════════ -->
+    <section class="step" id="step-5">
+      <span class="step-num">05 · 05</span>
+      <h2 class="step-title">Tudo pronto.</h2>
+      <p class="step-sub">Revise e envie quando estiver pronto. Entraremos em contato para confirmar as informações.</p>
+
+      <p id="err-msg" class="err-msg">Erro ao enviar. Tente novamente.</p>
+
+      <div class="btn-group">
+        <button type="button" class="btn btn-ghost" onclick="goBack(5)">Voltar</button>
+        <button type="submit" class="btn btn-primary" id="submit-btn">Enviar</button>
+      </div>
+    </section>
+
+  </form>
+
+  <!-- SUCCESS -->
+  <div id="success-state">
+    <div class="success-wrap">
+      <div class="success-bar"></div>
+      <h2 class="step-title" style="margin-bottom:.75rem">Recebemos seus dados.</h2>
+      <p class="step-sub">Obrigada! Em breve nossa equipe entrará em contato para confirmar as informações e iniciar a produção dos seus materiais.</p>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<script>
+// ════════════════════════════════════════
+// DADOS DISPONÍVEIS (banco de dados)
+// ════════════════════════════════════════
+const DADOS = [
+  { key: 'nome_prof',    label: 'Nome do profissional'       },
+  { key: 'cargo',        label: 'Cargo · especialidade'      },
+  { key: 'cnpj',         label: 'CNPJ'                       },
+  { key: 'conselho',     label: 'Conselho (CRM, CRO...)'     },
+  { key: 'endereco',     label: 'Endereço completo'          },
+  { key: 'tel1',         label: 'Telefone principal'         },
+  { key: 'tel2',         label: 'Telefone secundário'        },
+  { key: 'email_prof',   label: 'Email profissional'         },
+  { key: 'website',      label: 'Website'                    },
+  { key: 'instagram',    label: 'Instagram'                  },
+  { key: 'outras_redes', label: 'Outras redes sociais'       },
+  { key: 'slogan',       label: 'Slogan · tagline'           },
+];
+
+// ════════════════════════════════════════
+// DEFINIÇÃO DOS MATERIAIS
+// ════════════════════════════════════════
+const MATS = [
+  {
+    id:    'cartao_visita',
+    name:  'Cartão de visita',
+    verso: true,
+    extra: [],
+  },
+  {
+    id:    'cartao_digital',
+    name:  'Cartão digital',
+    verso: false,
+    extra: [
+      { type:'text', name:'foto_profissional', label:'Foto profissional', hint:'Deseja incluir foto? Se sim, descreva qual imagem ou indique que enviará em separado.' },
+    ],
+  },
+  {
+    id:    'assinatura_email',
+    name:  'Assinatura de e-mail',
+    verso: false,
+    extra: [],
+  },
+  {
+    id:    'papel_timbrado',
+    name:  'Papel timbrado',
+    verso: false,
+    extra: [],
+  },
+  {
+    id:         'atestado',
+    name:       'Atestado',
+    verso:      true,
+    detailText: true,
+    photoUpload:true,
+    extra: [],
+  },
+  {
+    id:         'receituario',
+    name:       'Receituário',
+    verso:      false,
+    detailText: true,
+    photoUpload:true,
+    extra: [
+      {
+        type: 'radio-cond',
+        name: 'rec_especial',
+        label:'Haverá receituário especial?',
+        options: ['Sim','Não'],
+        condTrigger:'Sim',
+        condLabel:'Número do talonário',
+        condName:'Receituário · Nº Talonário',
+      },
+    ],
+  },
+  {
+    id:    'pasta',
+    name:  'Pasta',
+    verso: true,
+    extra: [
+      { type:'textarea', name:'texto_pasta', label:'Texto personalizado (opcional)', hint:'Mensagem, descrição de serviços ou qualquer texto que deseja incluir.' },
+    ],
+  },
+  {
+    id:    'tag',
+    name:  'Tag',
+    verso: true,
+    extra: [
+      { type:'textarea', name:'texto_tag', label:'Texto personalizado (opcional)' },
+    ],
+  },
+  {
+    id:    'sacola',
+    name:  'Sacola',
+    verso: false,
+    extra: [
+      { type:'textarea', name:'texto_sacola', label:'Texto personalizado (opcional)' },
+    ],
+  },
+  {
+    id:    'caixa',
+    name:  'Caixa',
+    verso: false,
+    extra: [
+      { type:'textarea', name:'texto_caixa', label:'Texto personalizado (opcional)' },
+    ],
+  },
+  {
+    id:    'adesivos',
+    name:  'Adesivos',
+    verso: false,
+    extra: [
+      { type:'textarea', name:'texto_adesivos', label:'Texto personalizado (opcional)' },
+    ],
+  },
+  {
+    id:    'papel_seda',
+    name:  'Papel seda',
+    verso: false,
+    extra: [
+      { type:'text', name:'cor_padrao_seda', label:'Cor ou padrão de estampa', hint:'Ex: nude com logo repetido, branco liso, padrão xadrez...' },
+    ],
+  },
+  {
+    id:         'voucher',
+    name:       'Voucher',
+    verso:      true,
+    detailText: true,
+    photoUpload:true,
+    extra: [
+      { type:'text',     name:'voucher_servico',   label:'Nome do serviço · benefício' },
+      { type:'text',     name:'voucher_valor',     label:'Valor ou percentual de desconto' },
+      { type:'text',     name:'voucher_validade',  label:'Validade' },
+      { type:'textarea', name:'voucher_condicoes', label:'Condições de uso' },
+      { type:'text',     name:'voucher_codigo',    label:'Código (se houver)' },
+    ],
+  },
+  {
+    id:         'recibo',
+    name:       'Recibo',
+    verso:      false,
+    detailText: true,
+    photoUpload:true,
+    extra: [
+      { type:'textarea', name:'recibo_servicos', label:'Serviços que serão listados no recibo' },
+    ],
+  },
+  {
+    id:         'ficha_anamnese',
+    name:       'Ficha Anamnese',
+    verso:      true,
+    detailText: true,
+    photoUpload:true,
+    extra: [
+      { type:'text',     name:'anamnese_esp',    label:'Especialidade' },
+      { type:'textarea', name:'anamnese_campos', label:'Campos adicionais específicos', hint:'Liste os campos que o paciente deve preencher.' },
+    ],
+  },
+  {
+    id:         'hora_extra',
+    name:       'Modelo de hora extra',
+    verso:      false,
+    detailText: true,
+    photoUpload:true,
+    extra: [
+      { type:'textarea', name:'hora_extra_obs', label:'Campos e observações necessários' },
+    ],
+  },
+  {
+    id:         'procedimentos',
+    name:       'Modelo de procedimentos',
+    verso:      true,
+    detailText: true,
+    photoUpload:true,
+    extra: [
+      { type:'textarea', name:'proc_lista',  label:'Procedimentos a detalhar' },
+      { type:'textarea', name:'proc_riscos', label:'Riscos e informações que o paciente deve ser informado' },
+    ],
+  },
+];
+
+// ════════════════════════════════════════
+// NAVEGAÇÃO
+// ════════════════════════════════════════
+let currentStep = 1;
+
+function setStep(n) {
+  currentStep = n;
+  document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+  const el = document.getElementById('step-' + n);
+  if (el) el.classList.add('active');
+
+  // progress dots
+  for (let i = 1; i <= 5; i++) {
+    const dot = document.getElementById('ps-' + i);
+    if (!dot) continue;
+    dot.classList.remove('active','done');
+    if (i === n) dot.classList.add('active');
+    else if (i < n) dot.classList.add('done');
+  }
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goNext(from) {
+  if (from === 3) buildMatSections();
+  setStep(from + 1);
+}
+
+function goBack(from) {
+  setStep(from - 1);
+}
+
+// ════════════════════════════════════════
+// CARDS DE SELEÇÃO (step 3)
+// ════════════════════════════════════════
+function buildMatCards() {
+  const grid = document.getElementById('mat-cards-grid');
+  MATS.forEach(m => {
+    const lbl = document.createElement('label');
+    lbl.className = 'mat-card';
+    lbl.htmlFor   = 'sel-' + m.id;
+    lbl.innerHTML = `
+      <input type="checkbox" id="sel-${m.id}" name="Material Selecionado" value="${m.name}">
+      <span class="mat-card-name">${m.name}</span>
+    `;
+    lbl.querySelector('input').addEventListener('change', function() {
+      lbl.classList.toggle('sel', this.checked);
+    });
+    grid.appendChild(lbl);
+  });
+}
+
+// ════════════════════════════════════════
+// SEÇÕES POR MATERIAL (step 4)
+// ════════════════════════════════════════
+function buildMatSections() {
+  const container = document.getElementById('mat-sections');
+  container.innerHTML = '';
+
+  const selected = MATS.filter(m => document.getElementById('sel-' + m.id)?.checked);
+
+  if (selected.length === 0) {
+    container.innerHTML = '<p class="tip" style="padding:2rem 0">Nenhum material selecionado. Volte e selecione ao menos um.</p>';
+    return;
+  }
+
+  selected.forEach((m, idx) => {
+    const sec = document.createElement('div');
+    sec.className = 'mat-section';
+    sec.style.display = 'block';
+
+    const num = String(idx + 1).padStart(2, '0');
+
+    // --- composição da marca ---
+    const logoOpts = ['Símbolo + nome + tagline','Símbolo + nome','Símbolo apenas','Nome apenas'];
+    const logoHtml = logoOpts.map(o => `
+      <label class="r-opt">
+        <input type="radio" name="${m.id}_logo" value="${o}">
+        ${o}
+      </label>`).join('');
+
+    // --- cores ---
+    const versoHtml = m.verso ? `
+      <div class="fg">
+        <label class="lbl">Cor de fundo · Verso</label>
+        <input type="text" name="${m.name} · Cor Verso" placeholder="Ex: preto, terracota, #0c0c0c">
+      </div>` : '';
+
+    // --- dados a incluir ---
+    const dadosHtml = DADOS.map(d => `
+      <label class="c-opt">
+        <input type="checkbox" name="${m.name} · Dados a incluir" value="${d.label}">
+        ${d.label}
+      </label>`).join('');
+
+    // --- QR code ---
+    const qrId = m.id + '_qr_link';
+    const qrHtml = `
+      <div class="fg">
+        <label class="lbl">Incluir QR code neste material?</label>
+        <div class="radio-group row">
+          <label class="r-opt">
+            <input type="radio" name="${m.id}_qr" value="Sim" onchange="showCond('${qrId}', true)">
+            Sim
+          </label>
+          <label class="r-opt">
+            <input type="radio" name="${m.id}_qr" value="Não" checked onchange="showCond('${qrId}', false)">
+            Não
+          </label>
+        </div>
+        <div class="cond-field" id="${qrId}">
+          <label class="lbl">Link do QR code</label>
+          <input type="url" name="${m.name} · QR Code Link" placeholder="https://...">
+        </div>
+      </div>`;
+
+    // --- texto detalhado (documentos) ---
+    const detailHtml = m.detailText ? `
+      <div class="fg">
+        <label class="lbl">Textos e informações detalhadas</label>
+        <textarea name="${m.name} · Textos Detalhados" placeholder="Descreva todos os textos, campos e estrutura que devem constar neste material..."></textarea>
+      </div>` : '';
+
+    // --- campos extras específicos ---
+    let extrasHtml = '';
+    (m.extra || []).forEach(f => {
+      if (f.type === 'text') {
+        extrasHtml += `
+        <div class="fg">
+          <label class="lbl">${f.label}</label>
+          <input type="text" name="${m.name} · ${f.label}" placeholder="${f.hint || ''}">
+          ${f.hint ? `<p class="tip">${f.hint}</p>` : ''}
+        </div>`;
+      } else if (f.type === 'textarea') {
+        extrasHtml += `
+        <div class="fg">
+          <label class="lbl">${f.label}</label>
+          <textarea name="${m.name} · ${f.label}" placeholder="${f.hint || ''}"></textarea>
+          ${f.hint ? `<p class="tip">${f.hint}</p>` : ''}
+        </div>`;
+      } else if (f.type === 'radio-cond') {
+        const condId = m.id + '_' + f.name + '_cond';
+        extrasHtml += `
+        <div class="fg">
+          <label class="lbl">${f.label}</label>
+          <div class="radio-group row">
+            ${f.options.map((o, i) => `
+              <label class="r-opt">
+                <input type="radio" name="${m.id}_${f.name}" value="${o}" ${i === 1 ? 'checked' : ''}
+                  onchange="showCond('${condId}', '${o}' === '${f.condTrigger}')">
+                ${o}
+              </label>`).join('')}
+          </div>
+          <div class="cond-field" id="${condId}">
+            <label class="lbl">${f.condLabel}</label>
+            <input type="text" name="${f.condName}">
+          </div>
+        </div>`;
+      }
+    });
+
+    // --- upload de fotos ---
+    const uploadId = 'upload_' + m.id;
+    const uploadHtml = m.photoUpload ? `
+      <div class="fg">
+        <label class="lbl">Fotos do modelo anterior</label>
+        <p class="tip" style="margin-bottom:1rem">Se tiver um modelo anterior (frente e verso), envie aqui para facilitar a extração das informações.</p>
+        <div class="file-zone" onclick="document.getElementById('${uploadId}').click()">
+          <input type="file" id="${uploadId}" name="${m.name} · Fotos do Modelo" accept="image/*" multiple
+            onchange="showFileNames(this,'${uploadId}_names')">
+          <label class="file-zone-lbl" for="${uploadId}">
+            <strong>Enviar fotos</strong>
+            Clique para selecionar · até 3 imagens (frente, verso, detalhe)
+          </label>
+          <div class="file-names" id="${uploadId}_names"></div>
+        </div>
+      </div>` : '';
+
+    sec.innerHTML = `
+      <div class="mat-section-hd">
+        <span class="mat-num">${num}</span>
+        <h3 class="mat-name">${m.name}</h3>
+      </div>
+
+      <div class="fg">
+        <label class="lbl">Composição da marca</label>
+        <div class="radio-group">${logoHtml}</div>
+      </div>
+
+      <div class="row-2">
+        <div class="fg">
+          <label class="lbl">Cor de fundo · Frente</label>
+          <input type="text" name="${m.name} · Cor Frente" placeholder="Ex: branco, nude, #f5f0eb">
+        </div>
+        ${versoHtml}
+      </div>
+
+      ${qrHtml}
+
+      <div class="fg">
+        <label class="lbl">Dados a incluir neste material</label>
+        <div class="check-grid">${dadosHtml}</div>
+      </div>
+
+      ${detailHtml}
+      ${extrasHtml}
+      ${uploadHtml}
+    `;
+
+    container.appendChild(sec);
+  });
+}
+
+// ════════════════════════════════════════
+// HELPERS
+// ════════════════════════════════════════
+function showCond(id, show) {
+  const el = document.getElementById(id);
+  if (el) el.style.display = show ? 'block' : 'none';
+}
+
+function showFileNames(input, listId) {
+  const el = document.getElementById(listId);
+  if (!el) return;
+  const files = Array.from(input.files).map(f => f.name).join(', ');
+  el.textContent = files || '';
+}
+
+// ════════════════════════════════════════
+// SUBMIT
+// ════════════════════════════════════════
+document.getElementById('main-form').addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const btn  = document.getElementById('submit-btn');
+  const err  = document.getElementById('err-msg');
+
+  btn.disabled = true;
+  btn.textContent = 'Enviando...';
+  err.classList.remove('show');
+
+  const nome = document.getElementById('nome-cliente').value;
+  document.getElementById('form-subject').value = `Dados de Materiais · ${nome} · Studio Solise`;
+
+  try {
+    const res  = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      body: new FormData(this),
+    });
+    const data = await res.json();
+
+    if (data.success) {
+      this.style.display = 'none';
+      document.getElementById('progress-nav').style.display = 'none';
+      document.getElementById('success-state').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      throw new Error(data.message || 'Resposta inesperada');
+    }
+  } catch (ex) {
+    err.textContent = 'Erro ao enviar: ' + ex.message + '. Tente novamente.';
+    err.classList.add('show');
+    btn.disabled = false;
+    btn.textContent = 'Enviar';
+  }
+});
+
+// ════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════
+buildMatCards();
+</script>
+</body>
+</html>
